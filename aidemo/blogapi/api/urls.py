@@ -1,10 +1,9 @@
-#api/urls.py
 from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("blogposts/", views.BlogPostListCreate.as_view(), name="blogpost-view-create"),
-    path("blogposts/<int:pk>",
-         views.BlogPostRetrieveUpdateDestroy.as_view(),
-         name="update"),
+    path("orders/", views.CarPartOrderListCreate.as_view(), name="order-list-create"),
+    path("orders/<int:pk>",
+         views.CarPartOrderRetrieveUpdateDestroy.as_view(),
+         name="order-update"),
 ]

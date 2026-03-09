@@ -1,27 +1,26 @@
-# Create your views here.
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import BlogPost
-from .serializers import BlogPostSerializer
+from .models import CarPartOrder
+from .serializers import CarPartOrderSerializer
 
-class BlogPostListCreate(generics.ListCreateAPIView):
-    queryset = BlogPost.objects.all()
-    serializer_class = BlogPostSerializer
+class CarPartOrderListCreate(generics.ListCreateAPIView):
+    queryset = CarPartOrder.objects.all()
+    serializer_class = CarPartOrderSerializer
 
-class BlogPostRetrieveUpdateDestroy(generics.RetrieveUpdateDestroyAPIView):
-    queryset = BlogPost.objects.all()
-    serializer_class = BlogPostSerializer
+class CarPartOrderRetrieveUpdateDestroy(generics.RetrieveUpdateDestroyAPIView):
+    queryset = CarPartOrder.objects.all()
+    serializer_class = CarPartOrderSerializer
     lookup_field = "pk"
 
-class BlogPostList(APIView):
+class CarPartOrderList(APIView):
     def get(self, request, format=None):
-        title = request.query_params.get("title", "")
+        customer = request.query_params.get("customer", "")
 
-        if title:
-            blog_posts = BlogPost.objects.filter(title__icontains=title)
+        if customer:
+            orders = CarPartOrder.objects.filter(customer_name__icontains=customer)
         else:
-            blog_posts = BlogPost.objects.all()
-        serializer = BlogPostSerializer(blog_posts, many=True)
+            orders = CarPartOrder.objects.all()
+        serializer = CarPartOrderSerializer(orders, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
